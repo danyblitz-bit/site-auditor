@@ -29,6 +29,10 @@ within 24 hours. No subscription, nothing to install.
 
 [**Get your site audited — €49**](https://danyblitz.gumroad.com/l/jsuyla)
 
+## Interpreting a report
+
+The current source scores an HTTP error page as zero and stops there. A successful response receives a heuristic score. Decorative images with an explicit empty alt attribute are excluded from the count of images lacking the attribute. The tool does not certify performance, security or accessibility. Run only on sites you are authorized to audit.
+
 ## Install & Run
 
 ```bash
@@ -70,21 +74,7 @@ SiteAuditor is free and open source. Like it?
 
 ## Report a bug
 
-Found a bug or something weird? Run:
-
-```bash
-siteauditor https://your-site.com --report
-```
-
-This opens a pre-filled email with your audit data. Send it and I'll get notified automatically.
-
-You can also email **danyblitz@googlemail.com** directly. Use the subject format:
-
-```
-[TOOL-REPORT] site-auditor <what happened>
-```
-
-Attach the log or error output if you have one.
+[Open an issue](https://github.com/danyblitz-bit/site-auditor/issues/new/choose) with your version, operating system, reproduction steps and the expected and actual results. Use a synthetic example. Keep personal files, configurations, tokens and sensitive logs out of public reports.
 
 ## License
 

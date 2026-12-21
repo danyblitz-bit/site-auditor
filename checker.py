@@ -8,6 +8,8 @@ from bs4 import BeautifulSoup
 
 
 def audit_site(url: str, timeout: int = 15, max_links: int = 50, user_agent: str = "SiteAuditor/1.0") -> dict:
+    if timeout <= 0 or max_links < 0:
+        raise ValueError("timeout must be positive and max_links must be non-negative")
     result = {
         "url": url,
         "score": 100,
@@ -41,7 +43,8 @@ def audit_site(url: str, timeout: int = 15, max_links: int = 50, user_agent: str
 
     if resp.status_code >= 400:
         result["issues"].append(f"HTTP {resp.status_code}")
-        result["score"] -= 30
+        result["score"] = 0
+        return result
 
     if elapsed_ms > 3000:
         result["warnings"].append(f"Slow response: {elapsed_ms}ms")
@@ -134,7 +137,7 @@ def _check_seo(soup: BeautifulSoup, result: dict):
     seo["robots"] = robots["content"] if robots and robots.get("content") else "not set"
 
     imgs = soup.find_all("img")
-    imgs_no_alt = [img for img in imgs if not img.get("alt")]
+    imgs_no_alt = [img for img in imgs if not img.has_attr("alt")]
     seo["total_images"] = len(imgs)
     seo["images_missing_alt"] = len(imgs_no_alt)
     if imgs_no_alt:
@@ -172,6 +175,7 @@ def _check_links(soup: BeautifulSoup, base_url: str, result: dict, timeout: int,
         try:
             r = requests.head(link_url, timeout=timeout, allow_redirects=True, headers={"User-Agent": user_agent})
             if r.status_code in (405, 501):
+                r.close()
                 r = requests.get(
                     link_url,
                     timeout=timeout,
@@ -180,6 +184,7 @@ def _check_links(soup: BeautifulSoup, base_url: str, result: dict, timeout: int,
                     stream=True,
                 )
             status = r.status_code
+            r.close()
         except requests.RequestException:
             status = 0
 

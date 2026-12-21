@@ -15,14 +15,8 @@ def report_to_email(result):
     import webbrowser
     from urllib.parse import quote
 
-    body = (
-        f"SiteAuditor ran on {result['url']}\n"
-        f"Score: {result['score']}/100\n\nIssues:\n"
-        + "\n".join(f"- {i}" for i in result["issues"])
-        + "\n\nWarnings:\n"
-        + "\n".join(f"- {w}" for w in result["warnings"])
-    )
-    subject = f"[TOOL-REPORT] site-auditor {result['url']}"
+    body = f"SiteAuditor score {result['score']}. Describe the issue without confidential URLs or data."
+    subject = "[TOOL-REPORT] site-auditor"
     webbrowser.open(f"mailto:danyblitz@googlemail.com?subject={quote(subject)}&body={quote(body)}")
 
 
@@ -39,6 +33,8 @@ def main():
     parser.add_argument("--user-agent", default="SiteAuditor/1.0", help="Custom User-Agent string")
     parser.add_argument("--report", action="store_true", help="Open a pre-filled email to report an issue")
     args = parser.parse_args()
+    if args.timeout <= 0 or args.max_links < 0:
+        parser.error("--timeout must be positive and --max-links must be non-negative")
 
     url = args.url
     if not url.startswith(("http://", "https://")):
@@ -55,7 +51,7 @@ def main():
         print(f"\n  JSON exported to {args.json}")
     if args.report:
         report_to_email(result)
-        print("\n  Email draft opened — send it and I'll get notified automatically.")
+        print("\n  Requested an email draft. Review it before sending.")
 
     sys.exit(0 if result["score"] >= 70 else 1)
 

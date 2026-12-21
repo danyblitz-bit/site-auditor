@@ -8,7 +8,7 @@ from rich.text import Text
 
 
 def print_report(result: dict):
-    console = Console()
+    console = Console(markup=False, highlight=False)
 
     score = result["score"]
     color = "green" if score >= 80 else "yellow" if score >= 60 else "red"
@@ -83,6 +83,13 @@ def print_report(result: dict):
         console.print(t)
 
 
+def _cell(value):
+    text = str(value)
+    if text.lstrip(" \t\r\n\v\f\ufeff").startswith(("=", "+", "-", "@")):
+        return "'" + text
+    return text
+
+
 def export_csv(result: dict, path: str):
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -98,7 +105,7 @@ def export_csv(result: dict, path: str):
             w.writerow(["Warning", warn, "", "warning", "-"])
         seo = result.get("seo", {})
         for k, v in seo.items():
-            w.writerow(["SEO", k, str(v), "info", ""])
+            w.writerow(["SEO", k, _cell(v), "info", ""])
         perf = result.get("performance", {})
         for k, v in perf.items():
             if k != "headers":
