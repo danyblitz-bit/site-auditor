@@ -2,7 +2,7 @@
 
 A lightweight website health checker that audits SEO, performance, and broken links — right from your terminal.
 
-![Python](https://img.shields.io/badge/python-3.9+-blue)
+![Python](https://img.shields.io/badge/python-3.10+-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## Why SiteAuditor?
@@ -17,34 +17,31 @@ Most audit tools are slow web apps behind registration walls. SiteAuditor is a s
 - **Exit Code Scoring** — `0` if score >= 70, `1` if the site needs work (perfect for CI)
 - **CSV & JSON Export** — feed results to your own tooling
 
-## Don't want to run it yourself?
-
-SiteAuditor is free and always will be. But the report is only half of the work —
-the other half is knowing which of those findings actually costs you traffic and
-what to change.
-
-That's what I do for €49: I run the audit on your site, read the results, and send
-you a PDF with the problems ranked by impact and the exact fix for each one. Report
-within 24 hours. No subscription, nothing to install.
-
-[**Get your site audited — €49**](https://danyblitz.gumroad.com/l/jsuyla)
-
 ## Interpreting a report
 
-The current source scores an HTTP error page as zero and stops there. A successful response receives a heuristic score. Decorative images with an explicit empty alt attribute are excluded from the count of images lacking the attribute. The tool does not certify performance, security or accessibility. Run only on sites you are authorized to audit.
+SiteAuditor scores an HTTP error page as zero and stops there. A successful response receives a heuristic score. Decorative images with an explicit empty alt attribute are excluded from the count of images lacking the attribute. The tool does not certify performance, security or accessibility. Run only on sites you are authorized to audit.
 
-## Install & Run
+## Install and run
 
-```bash
-pip install danyblitz-site-auditor
+[Download the Windows x64 executable](https://github.com/danyblitz-bit/site-auditor/releases/latest/download/site-auditor.exe) or use [Scoop](https://github.com/danyblitz-bit/scoop-bucket). The portable file runs directly as `site-auditor.exe`. Package managers provide the shorter `siteauditor` command.
 
-siteauditor https://your-site.com
-siteauditor https://your-site.com --json report.json --csv report.csv
+On macOS or Linux with [Homebrew](https://github.com/danyblitz-bit/homebrew-tap), run `brew install danyblitz-bit/tap/site-auditor`.
+
+To install the Python package from [this release](https://github.com/danyblitz-bit/site-auditor/releases/tag/v1.0.1), run the following command in a virtual environment.
+
+```sh
+python -m pip install https://github.com/danyblitz-bit/site-auditor/releases/download/v1.0.1/danyblitz_site_auditor-1.0.1-py3-none-any.whl
 ```
 
-Prefer running from source? `pip install -r requirements.txt` then `python __main__.py https://your-site.com`.
+### Examples
 
-Need a standalone `.exe`? Get the [releases](../../releases/latest) build.
+```sh
+siteauditor --version
+
+siteauditor https://example.com --json report.json --csv report.csv
+```
+
+Run the audit only on sites you have permission to test.
 
 ## Options
 
@@ -54,7 +51,7 @@ Need a standalone `.exe`? Get the [releases](../../releases/latest) build.
 | `--max-links` | Max internal links to check | `50` |
 | `--csv FILE` | Export results to CSV | - |
 | `--json FILE` | Export results to JSON | - |
-| `--user-agent` | Custom User-Agent | `SiteAuditor/1.0` |
+| `--user-agent` | Custom User-Agent | `SiteAuditor/1.0.1` |
 
 ## Example Output
 
@@ -63,14 +60,6 @@ Need a standalone `.exe`? Get the [releases](../../releases/latest) build.
   https://example.com
   Score: 75/100 (Grade C)
 ```
-
-## Support the Project
-
-SiteAuditor is free and open source. Like it?
-
-- [Get your site audited — €49](https://danyblitz.gumroad.com/l/jsuyla) — I run the audit and send you the fixes
-- [Get your site audited — €49](https://danyblitz.gumroad.com/l/jsuyla) — I run the audit and send you the fixes
-- [Buy me a coffee](https://danyblitz.gumroad.com/l/hrvpiu) — one-time support
 
 ## Report a bug
 
